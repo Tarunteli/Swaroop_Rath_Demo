@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swaroop Rath Shreeramdev Travels - Premium Bus Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- GLASSMORPHIC NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-bus"></i>
+                <span class="brand-text">Swaroop Rath</span>
+                <span class="brand-subtext">Shreeramdev</span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#booking" class="nav-link">Book</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="call-button" id="callButton">
+                <i class="fas fa-phone"></i>
+                <span>Call Now</span>
+            </button>
+
+            <!-- Mobile Hamburger Menu -->
+            <button class="hamburger-btn" id="hamburgerBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+            <button class="close-btn" id="closeMenuBtn">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-nav-link">Home</a></li>
+                <li><a href="#booking" class="mobile-nav-link">Book</a></li>
+                <li><a href="#services" class="mobile-nav-link">Services</a></li>
+                <li><a href="#about" class="mobile-nav-link">About</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER & 3D SEARCH ENGINE -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="bus-animation-container">
+            <div class="bus-animated">
+                <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Bus Body -->
+                    <rect x="20" y="30" width="160" height="50" rx="5" fill="#D32F2F"/>
+                    <!-- Bus Cabin -->
+                    <rect x="120" y="15" width="40" height="20" rx="3" fill="#333"/>
+                    <!-- Windows -->
+                    <rect x="30" y="40" width="15" height="15" fill="#87CEEB" opacity="0.8"/>
+                    <rect x="50" y="40" width="15" height="15" fill="#87CEEB" opacity="0.8"/>
+                    <rect x="70" y="40" width="15" height="15" fill="#87CEEB" opacity="0.8"/>
+                    <rect x="90" y="40" width="15" height="15" fill="#87CEEB" opacity="0.8"/>
+                    <rect x="125" y="20" width="8" height="12" fill="#87CEEB" opacity="0.8"/>
+                    <rect x="138" y="20" width="8" height="12" fill="#87CEEB" opacity="0.8"/>
+                    <!-- Wheels -->
+                    <circle cx="40" cy="85" r="8" fill="#111111"/>
+                    <circle cx="160" cy="85" r="8" fill="#111111"/>
+                    <circle cx="40" cy="85" r="4" fill="#FFC107"/>
+                    <circle cx="160" cy="85" r="4" fill="#FFC107"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Journey in Luxury & Comfort</h1>
+            <p class="hero-subtitle">Experience premium intercity travel across India's finest routes</p>
+            
+            <div class="search-box">
+                <div class="search-field">
+                    <label for="fromCity"><i class="fas fa-map-marker-alt"></i> From</label>
+                    <input type="text" id="fromCity" placeholder="Departure City" class="city-input">
+                </div>
+                
+                <div class="search-field">
+                    <label for="toCity"><i class="fas fa-map-pin"></i> To</label>
+                    <input type="text" id="toCity" placeholder="Destination City" class="city-input">
+                </div>
+                
+                <div class="search-field">
+                    <label for="journeyDate"><i class="fas fa-calendar-alt"></i> Date</label>
+                    <input type="date" id="journeyDate" class="city-input">
+                </div>
+                
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i> Search Buses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE BOOKING CONTAINER -->
+    <section class="booking-container" id="booking">
+        <div class="booking-wrapper">
+            <div class="booking-content">
+                <!-- LEFT: Berth Selection Grid -->
+                <div class="berth-section">
+                    <h2>Select Your Seat</h2>
+                    <p class="route-info" id="routeInfo"></p>
+                    
+                    <div class="bus-layout">
+                        <div class="bus-header">2+1 Sleeper Configuration</div>
+                        
+                        <div class="berth-grid">
+                            <!-- Lower Deck Left Side -->
+                            <div class="berth-row">
+                                <div class="berth-pair">
+                                    <div class="berth" data-seat="1" data-status="available">
+                                        <span class="seat-number">1</span>
+                                    </div>
+                                    <div class="berth" data-seat="2" data-status="booked">
+                                        <span class="seat-number">2</span>
+                                    </div>
+                                </div>
+                                <div class="berth-single">
+                                    <div class="berth" data-seat="3" data-status="available">
+                                        <span class="seat-number">3</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="berth-row">
+                                <div class="berth-pair">
+                                    <div class="berth" data-seat="4" data-status="available">
+                                        <span class="seat-number">4</span>
+                                    </div>
+                                    <div class="berth" data-seat="5" data-status="available">
+                                        <span class="seat-number">5</span>
+                                    </div>
+                                </div>
+                                <div class="berth-single">
+                                    <div class="berth" data-seat="6" data-status="booked">
+                                        <span class="seat-number">6</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="berth-row">
+                                <div class="berth-pair">
+                                    <div class="berth" data-seat="7" data-status="available">
+                                        <span class="seat-number">7</span>
+                                    </div>
+                                    <div class="berth" data-seat="8" data-status="available">
+                                        <span class="seat-number">8</span>
+                                    </div>
+                                </div>
+                                <div class="berth-single">
+                                    <div class="berth" data-seat="9" data-status="available">
+                                        <span class="seat-number">9</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="berth-row">
+                                <div class="berth-pair">
+                                    <div class="berth" data-seat="10" data-status="available">
+                                        <span class="seat-number">10</span>
+                                    </div>
+                                    <div class="berth" data-seat="11" data-status="available">
+                                        <span class="seat-number">11</span>
+                                    </div>
+                                </div>
+                                <div class="berth-single">
+                                    <div class="berth" data-seat="12" data-status="booked">
+                                        <span class="seat-number">12</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="berth-legend available"></div>
+                                <span>Available</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="berth-legend booked"></div>
+                                <span>Booked</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="berth-legend selected"></div>
+                                <span>Selected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Checkout Summary -->
+                <div class="checkout-section">
+                    <div class="checkout-panel">
+                        <h2>Booking Summary</h2>
+                        
+                        <div class="summary-item">
+                            <span class="label">Route</span>
+                            <span class="value" id="summaryRoute">Select seats</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="label">Travel Date</span>
+                            <span class="value" id="summaryDate">-</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="label">Passengers</span>
+                            <span class="value" id="passengerCount">0</span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="summary-item fare-breakdown">
+                            <span class="label">Fare per Seat</span>
+                            <span class="value" id="farePerSeat">₹ 1,200</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="label">Number of Seats</span>
+                            <span class="value" id="seatCount">0</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span class="label">Subtotal</span>
+                            <span class="value" id="subtotal">₹ 0</span>
+                        </div>
+
+                        <div class="summary-item discount-section">
+                            <span class="label">Discount</span>
+                            <span class="value discount-badge">-₹ 0</span>
+                        </div>
+
+                        <div class="summary-item commission-badge">
+                            <span class="label">
+                                <i class="fas fa-check-circle"></i> Zero Commission
+                            </span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="summary-item total">
+                            <span class="label">Total Payable</span>
+                            <span class="value" id="totalAmount">₹ 0</span>
+                        </div>
+
+                        <div class="payment-methods">
+                            <h3>Payment Methods</h3>
+                            <div class="payment-grid">
+                                <div class="payment-option">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>UPI</span>
+                                </div>
+                                <div class="payment-option">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Card</span>
+                                </div>
+                                <div class="payment-option">
+                                    <i class="fas fa-university"></i>
+                                    <span>Net Banking</span>
+                                </div>
+                                <div class="payment-option">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>Wallet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="payment-btn" id="paymentBtn">
+                            <i class="fas fa-lock"></i> Proceed to Payment
+                        </button>
+
+                        <p class="terms-text">
+                            <i class="fas fa-shield-alt"></i> 
+                            Safe & Secure Payment with Ruthercloud Infrastructure
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM SERVICES GRID -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Why Choose Swaroop Rath?</h2>
+            <p>Experience excellence in every journey</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <h3>Premium Bharat Benz Fleet</h3>
+                <p>State-of-the-art buses equipped with latest technology and maximum comfort features for a superior travel experience.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> 2+1 Sleeper Configuration</li>
+                    <li><i class="fas fa-check"></i> Reclining Seats with Padding</li>
+                    <li><i class="fas fa-check"></i> Climate Control</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-charging-station"></i>
+                </div>
+                <h3>Individual Charging Hubs</h3>
+                <p>Every seat comes with dedicated charging points ensuring your devices stay powered throughout your journey.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> USB-C & USB-A Ports</li>
+                    <li><i class="fas fa-check"></i> Fast Charging Support</li>
+                    <li><i class="fas fa-check"></i> Wireless Options</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Dual-Driver Safety Standards</h3>
+                <p>Every bus operates with two trained, professionally certified drivers ensuring maximum safety and reliability on all routes.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> GPS Tracking System</li>
+                    <li><i class="fas fa-check"></i> Emergency Protocols</li>
+                    <li><i class="fas fa-check"></i> 24/7 Monitoring</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US & LIVE COUNTER SECTION -->
+    <section class="about" id="about">
+        <div class="about-wrapper">
+            <div class="about-content">
+                <h2>About Swaroop Rath Shreeramdev Travels</h2>
+                <p>Established as a leader in premium intercity transportation, we pride ourselves on delivering excellence across Rajasthan, Gujarat, and Maharashtra. Our commitment to safety, comfort, and punctuality has made us the preferred choice for thousands of travelers seeking luxury bus journeys.</p>
+                <p>With a modern fleet of Bharat Benz buses and a team of dedicated professionals, we ensure every journey is memorable and hassle-free.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="160">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-bus"></i> Active Fleet
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-map-marker-alt"></i> Destinations
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500000">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-users"></i> Happy Travelers
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-award"></i> Years Experience
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANCED CONTACT US & MAP ZONE -->
+    <section class="contact" id="contact">
+        <div class="contact-wrapper">
+            <!-- Left: Contact Form -->
+            <div class="contact-form-section">
+                <h2>Get in Touch</h2>
+                <p>Have questions? We're here to help. Send us a message and we'll respond as soon as possible.</p>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" class="form-input" required>
+                        <label class="floating-label">Full Name</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" class="form-input" required>
+                        <label class="floating-label">Email Address</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" placeholder="Your Phone" class="form-input" required>
+                        <label class="floating-label">Phone Number</label>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" class="form-input form-textarea" rows="5" required></textarea>
+                        <label class="floating-label">Message</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Branch Information & Map -->
+            <div class="branches-section">
+                <h2>Our Branches</h2>
+                
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Rajasthan Headquarters</h3>
+                    </div>
+                    <div class="branch-details">
+                        <p><strong>Location:</strong> Jaipur, Rajasthan</p>
+                        <p><strong>Address:</strong> Civil Lines, Jaipur - 302004</p>
+                        <p><strong>Phone:</strong> +91 141 XXXX XXXX</p>
+                        <p><strong>Email:</strong> jaipur@swarooprath.com</p>
+                    </div>
+                    <div class="map-frame">
+                        <i class="fas fa-map"></i>
+                        <p>Map Location</p>
+                    </div>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Gujarat Operations</h3>
+                    </div>
+                    <div class="branch-details">
+                        <p><strong>Location:</strong> Ahmedabad, Gujarat</p>
+                        <p><strong>Address:</strong> Satellite, Ahmedabad - 380015</p>
+                        <p><strong>Phone:</strong> +91 79 XXXX XXXX</p>
+                        <p><strong>Email:</strong> ahmedabad@swarooprath.com</p>
+                    </div>
+                    <div class="map-frame">
+                        <i class="fas fa-map"></i>
+                        <p>Map Location</p>
+                    </div>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Maharashtra Center</h3>
+                    </div>
+                    <div class="branch-details">
+                        <p><strong>Location:</strong> Pune, Maharashtra</p>
+                        <p><strong>Address:</strong> Pune Station Area - 411001</p>
+                        <p><strong>Phone:</strong> +91 20 XXXX XXXX</p>
+                        <p><strong>Email:</strong> pune@swarooprath.com</p>
+                    </div>
+                    <div class="map-frame">
+                        <i class="fas fa-map"></i>
+                        <p>Map Location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORPORATE MEGA FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Company Info -->
+            <div class="footer-column">
+                <h4>About Company</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Our Fleet</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Safety Standards</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Top Routes -->
+            <div class="footer-column">
+                <h4>Popular Routes</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Jaipur to Delhi</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Ahmedabad to Mumbai</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Pune to Bangalore</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Indore to Goa</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> View All Routes</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Book Now</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> My Bookings</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Cancellation Policy</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-arrow-right"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- Social & Contact -->
+            <div class="footer-column">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +91-XXX-XXXX-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> support@swarooprath.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2024 Swaroop Rath Shreeramdev Travels. All Rights Reserved.</p>
+            <p class="powered-by">
+                <i class="fas fa-rocket"></i> Conceptualized & Powered by <strong>Ruthercloud Solutions</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
